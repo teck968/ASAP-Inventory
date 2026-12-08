@@ -1,0 +1,22 @@
+# Excel documents and operational data never belong in the public repository.
+*.[xX][lL][sS]*
+*.[xX][lL][tT]*
+*.[xX][lL][aA]*
+~$*
+
+# Local application binaries, historical evidence, and user backups.
+/assets/workbooks/
+/assets/releases/
+/assets/reports/
+/backups/
+
+# Future development artifacts and generated output.
+/.inventory-dev-work/
+/.v1-prep/
+/tests/.test-runs/
+/dist/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
