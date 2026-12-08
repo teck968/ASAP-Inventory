@@ -336,7 +336,7 @@ Development shall be considered functionally complete when:
 
 ## 9. Application Settings
 
-Maintain a dedicated Settings worksheet containing configurable inventory locations and maximum bin capacities by asset type. Changes to these settings shall not require VBA source changes and shall be logged under Section 8. Keep the Settings worksheet focused on editable configuration values and their column headings. The user intentionally removed the Instructions worksheet and approved that layout for version 1.0.0. Do not recreate that worksheet unless requested.
+Maintain a dedicated Settings worksheet containing configurable inventory locations and maximum bin capacities by asset type. Changes to these settings shall not require VBA source changes and shall be logged under Section 8. Keep the Settings worksheet focused on editable configuration values and their column headings. Version 1.0.0 has no Instructions worksheet. Adding that worksheet requires an approved requirement change.
 
 ### 9.1 Inventory Locations
 

@@ -12,7 +12,7 @@ Reuse relevant cases and fixtures. Do not require new test infrastructure as a c
 
 Running tests in Excel requires Windows, PowerShell 7, Microsoft Excel with permission to run macros and access the VBA project, and a local inventory workbook. The guarded [Excel VBA helper](../tools/excel-vba/README.md) and its supporting files are included in this repository. A Codex installation is not required.
 
-Clone the repository, place the development workbook at `assets/workbooks/Inventory-dev.xlsm` or select it with `-SourcePath`, and run the commands below from PowerShell. The runner locates the helper relative to its own file, so no import-path edits are needed. `-List` only reads the test catalog and does not require Excel or the helper. The scripts do not change Excel security settings.
+Clone the repository, place the development workbook at `assets/workbooks/Inventory-dev.xlsm` or select it with `-SourcePath`, and run the commands below from PowerShell. The runner and updater prototype scripts locate the helper relative to their own files, so no import-path edits are needed. `-List` only reads the test catalog and does not require Excel or the helper. The scripts do not change Excel security settings.
 
 ## Select what to run
 

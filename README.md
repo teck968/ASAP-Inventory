@@ -25,12 +25,14 @@ ASAP-Inventory/
 ├── AGENTS.md                  Instructions for development agents
 ├── RELEASES.md                Release history
 ├── docs/
-│   └── requirements/          Workbook functional requirements
+│   └── requirements/          Workbook and update-mechanism requirements
 ├── src/
 │   └── vba/                   Exported application code and native form resources
 ├── tests/                     Shared test runner, fixtures, and capability suites
 ├── tools/
 │   └── excel-vba/             Guarded Excel helper and its verification scripts
+├── experiments/
+│   └── updater/               Source-only update feasibility prototype
 ├── assets/
 │   ├── workbooks/             Local development and operational workbooks [ignored]
 │   ├── releases/              Local workbook ZIPs and original release records [ignored]
@@ -44,8 +46,10 @@ ASAP-Inventory/
 ## Start here
 
 - [Workbook requirements](docs/requirements/ASAP_Inventory_Workbook-Functional_Requirements.md)
+- [Update-mechanism requirements](docs/requirements/ASAP_Inventory-Auto_Update-Requirements.md)
 - [Application source](src/vba/README.md)
 - [Test commands and coverage](tests/README.md)
+- [Updater prototype](experiments/updater/README.md)
 - [Release history](RELEASES.md)
 - [Local workbook files](#working-with-excel)
 - [Development instructions](AGENTS.md)

@@ -1,6 +1,6 @@
 # Guarded Excel VBA automation
 
-This folder contains the Excel automation helper used by the inventory tests. The scripts resolve its location relative to the repository. They require Windows, PowerShell 7, and desktop Excel with the required macro and VBA project permissions. They do not require Codex or change Excel security settings.
+This folder contains the Excel automation helper used by the inventory tests and updater prototypes. The scripts resolve its location relative to the repository. They require Windows, PowerShell 7, and desktop Excel with the required macro and VBA project permissions. They do not require Codex or change Excel security settings.
 
 ## Files
 
