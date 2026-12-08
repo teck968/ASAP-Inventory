@@ -3,8 +3,10 @@
 ## Unreleased
 
 - Add Units reuses empty trailing rows in the Assets table instead of leaving a gap. Handles an empty inventory without adding an extra blank row.
+- Updated the inventory scanner, error message titles, and internal temporary detail sheet names to use ASAP branding.
+- Change Log sheet protection no longer requires a password. Direct value and formula edits continue to be logged.
 
-The correction is in the development workbook and remains pending release approval.
+
 
 ## 1.0.0 — December 7, 2026
 
