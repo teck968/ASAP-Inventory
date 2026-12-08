@@ -62,7 +62,7 @@ F2C795EB50113E9428F496AEDF870B245D3908897CD2C85FA318DCD25BF24388
 
 The current development workbook is `assets/workbooks/Inventory-dev.xlsm`. The populated local versioned workbook is `assets/workbooks/Inventory-v1.0.0.xlsm`. Do development and testing on protected separate copies, following [AGENTS.md](AGENTS.md) and the [guarded workflow](tools/excel-vba/guarded-workflow.md).
 
-The native exports in `src/vba/` make code and form changes visible in Git. They correspond to the v1.0.0 release workbook. They do not provide a complete workbook build: sheet contents, table definitions, styles, and PivotTable definitions are not reconstructed by an automated build process.
+The native exports in `src/vba/` make code and form changes visible in Git. They do not provide a complete workbook build: sheet contents, table definitions, styles, and PivotTable definitions are not reconstructed by an automated build process.
 
 A matching workbook is required locally to run the application.
 

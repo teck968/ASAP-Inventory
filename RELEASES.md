@@ -1,5 +1,11 @@
 # Release history
 
+## Unreleased
+
+- Add Units reuses empty trailing rows in the Assets table instead of leaving a gap. Handles an empty inventory without adding an extra blank row.
+
+The correction is in the development workbook and remains pending release approval.
+
 ## 1.0.0 — December 7, 2026
 
 Initial release.
