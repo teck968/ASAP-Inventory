@@ -1,0 +1,103 @@
+{
+  "SupportModules": [
+    "modTestSupport"
+  ],
+  "Cases": [
+    {
+      "Name": "CurrentData",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "TrailingRows",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "InteriorGap",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "PartialRow",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "FormulaRow",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "ZeroRow",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "ErrorRow",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "EmptyInventory",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "HeaderOnly",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "Filtered",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "AutomaticBins",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "Duplicate",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "RollbackReused",
+      "Suite": "Audit",
+      "Module": "modTestAudit",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "RollbackAppended",
+      "Suite": "Audit",
+      "Module": "modTestAudit",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "RollbackFirstRow",
+      "Suite": "Audit",
+      "Module": "modTestAudit",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "ScannerAppend",
+      "Suite": "Scanner",
+      "Module": "modTestScanner",
+      "Procedure": "RunCase"
+    }
+  ]
+}

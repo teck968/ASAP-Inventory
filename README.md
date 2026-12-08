@@ -1,6 +1,6 @@
 # ASAP Inventory — v1.0.0
 
-Excel VBA inventory automation for ASAP units. This project contains the v1.0.0 application source and functional requirements.
+Excel VBA inventory automation for ASAP units. This project contains application source, requirements, developer tools, and regression tests.
 
 ## Features
 
@@ -28,24 +28,31 @@ ASAP-Inventory/
 │   └── requirements/          Workbook functional requirements
 ├── src/
 │   └── vba/                   Exported application code and native form resources
+├── tests/                     Shared test runner, fixtures, and capability suites
+├── tools/
+│   └── excel-vba/             Guarded Excel helper and its verification scripts
 ├── assets/
 │   ├── workbooks/             Local development and operational workbooks [ignored]
 │   ├── releases/              Local workbook ZIPs and original release records [ignored]
 │   └── reports/               Local release-validation reports [ignored]
-└── backups/                   Local backups [ignored]
+├── backups/                   Local backups [ignored]
+└── .inventory-dev-work/       Local development history and evidence [ignored]
 ```
+
+`tests/.test-runs/` holds disposable local workbook copies and test reports. It is ignored by Git.
 
 ## Start here
 
 - [Workbook requirements](docs/requirements/ASAP_Inventory_Workbook-Functional_Requirements.md)
 - [Application source](src/vba/README.md)
+- [Test commands and coverage](tests/README.md)
 - [Release history](RELEASES.md)
 - [Local workbook files](#working-with-excel)
 - [Development instructions](AGENTS.md)
 
 ## Baseline
 
-The source comes from `Inventory-v1.0.0.xlsm` inside the original release ZIP. The workbook SHA-256 fingerprint is:
+The original v1.0.0 release is preserved inside `assets/releases/Inventory-v1.0.0.zip`. Its workbook SHA-256 fingerprint is:
 
 ```text
 F2C795EB50113E9428F496AEDF870B245D3908897CD2C85FA318DCD25BF24388
@@ -53,11 +60,25 @@ F2C795EB50113E9428F496AEDF870B245D3908897CD2C85FA318DCD25BF24388
 
 ## Working with Excel
 
-The versioned workbook is `assets/workbooks/Inventory-v1.0.0.xlsm`. Use a separate `assets/workbooks/Inventory-dev.xlsm` for development. Do development and testing on protected separate copies, following [AGENTS.md](AGENTS.md) and the installed Excel VBA development skill.
+The current development workbook is `assets/workbooks/Inventory-dev.xlsm`. The populated local versioned workbook is `assets/workbooks/Inventory-v1.0.0.xlsm`. Do development and testing on protected separate copies, following [AGENTS.md](AGENTS.md) and the [guarded workflow](tools/excel-vba/guarded-workflow.md).
 
 The native exports in `src/vba/` make code and form changes visible in Git. They correspond to the v1.0.0 release workbook. They do not provide a complete workbook build: sheet contents, table definitions, styles, and PivotTable definitions are not reconstructed by an automated build process.
 
 A matching workbook is required locally to run the application.
+
+The guarded Excel automation helper is included under [tools/excel-vba/](tools/excel-vba/README.md). Scripts load it relative to the repository; no Codex installation or user-specific path configuration is required. See [test prerequisites](tests/README.md#prerequisites) before running tests in Excel. Test discovery with `-List` does not require Excel.
+
+List available tests without opening Excel:
+
+```powershell
+./tests/Invoke-InventoryTests.ps1 -List
+```
+
+Run a selected case against the local development workbook:
+
+```powershell
+./tests/Invoke-InventoryTests.ps1 -Case HeaderOnly
+```
 
 ## Source files
 
@@ -68,9 +89,12 @@ A matching workbook is required locally to run the application.
 
 | File or location | Purpose | GitHub treatment |
 |---|---|---|
+| `tests/cases.json` | Lists test names, suites, and entry points. It contains no inventory records. | Keep in Git. |
 | `assets/workbooks/*.excel-vba.json` | Safety record tying a development workbook to its source path and fingerprint. Keep it beside its workbook. | Local only. Do not delete or edit casually. |
 | `assets/releases/*.release.json` | Original release record: approved version, original file fingerprint, and validation information. | Local only. |
 | `assets/reports/v1.0.0/*.json` | Original release validation results and development provenance. | Local only. |
+| `.inventory-dev-work/*.json` | Historical test results and development evidence. | Local only. |
+| `tests/.test-runs/*/report.json` | Results and timings for a particular local test run. | Local only. |
 
 Historical release reports retain the paths recorded when they were generated.
 

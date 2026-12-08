@@ -2,10 +2,11 @@
 
 ## Responsibilities
 
-- Use the installed $excel-vba-development skill for Excel VBA development, automation, and testing.
-- Skill location on this machine: `%USERPROFILE%\.codex\skills\excel-vba-development\SKILL.md`. Resolve `%USERPROFILE%` before reading it.
+- Use the bundled guarded helper for Excel VBA development, automation, and testing.
+- Codex agents with the installed $excel-vba-development skill must also read and follow it. Its local location is `%USERPROFILE%\.codex\skills\excel-vba-development\SKILL.md`. Resolve `%USERPROFILE%` before reading it.
+- The guarded helper and its supporting files are included in `tools/excel-vba/`. Project scripts must load that repository copy using paths relative to the scripts. Developers can run the tests without Codex or the installed skill. Read the [guarded workflow](tools/excel-vba/guarded-workflow.md) and [test prerequisites](tests/README.md#prerequisites).
 - This AGENTS.md defines this project's working-copy protection, naming, versioning, and release requirements.
-- The skill defines reusable Excel automation, workbook handling, VBA development, testing, and cleanup procedures. Read and follow the skill; do not duplicate those procedures here.
+- The guarded workflow defines reusable Excel automation, workbook handling, VBA development, testing, and cleanup procedures. Read and follow it; do not duplicate those procedures here.
 
 ## Change implementation and validation
 
@@ -14,6 +15,7 @@
 - Make the smallest complete change, including necessary error handling and rollback. Preserve unrelated user changes.
 - For a small change, start with the existing implementation and verification tools. New infrastructure is not a prerequisite. Execution mistakes, incorrect assumptions, and unclear communication must first be addressed directly rather than turned into a tooling project.
 - Scale verification to the changed behavior and its consequences. Reuse existing tools and fixtures. Do not create a new runner or testing framework for each bug or enhancement.
+- Use the shared project runner at `tests/Invoke-InventoryTests.ps1` when its existing cases cover the change. Its existence does not require extending it for every task. Tests are grouped by capability and selected by suite or case. See `tests/README.md` for commands, available cases, and report interpretation.
 - Before proposing substantial tooling work, identify the observed bottleneck, compare the simplest existing approach, and define how the benefit would be measured. State when a benefit is only a hypothesis. Obtain informed direction before expanding a workbook task into a separate tooling project.
 - During diagnosis, run the relevant case. Distinguish a product defect from an automation or test-setup problem. After two unsuccessful diagnostic attempts, change the diagnostic approach. Do not repeat the full workflow automatically or stop working merely because two attempts failed.
 - Do not reinstall or save unchanged production code to correct a test fixture. Keep focused diagnosis separate from final validation. Save and verify actual workbook changes using the skill, then validate the finished saved workbook in a fresh Excel process. Repeat or broaden verification when changes, failures, or unresolved concerns justify it.
@@ -25,7 +27,7 @@
 ## Source and working-copy protection
 
 - Perform development, corrections, and testing exclusively on a separate development workbook. Preserve the source workbook unchanged.
-- The installed $excel-vba-development skill mandates and enforces separate-working-copy protection through its guarded workflow. Use that workflow for all workbook modifications.
+- The bundled helper enforces separate-working-copy protection through its guarded workflow. Use that workflow for all workbook modifications.
 - Before modifying an existing workbook, confirm that the source and development paths are correctly bound and that the skill's working-copy protection is active. Stop if protection cannot be established.
 - Never modify or overwrite an accepted workbook version. Preserve all previously accepted versions unchanged.
 - Never overwrite an existing development copy without first determining whether it contains work that must be preserved.
