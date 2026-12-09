@@ -27,6 +27,7 @@ End Sub
 Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)
     On Error GoTo Failed
     AuditBeforeSave
+    ReprotectInventorySheets
     Exit Sub
 Failed:
     Cancel = True
@@ -61,4 +62,3 @@ Private Sub Workbook_SheetDeactivate(ByVal Sh As Object)
     message = DeleteDepartedPivotDetail(Sh)
     If Len(message) > 0 Then MsgBox "The temporary PivotTable detail sheet was kept: " & message, vbExclamation, "ASAP Inventory"
 End Sub
-

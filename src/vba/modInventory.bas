@@ -35,21 +35,21 @@ Public Function PrepareScan(ByVal action As String, ByVal serial As String, _
         If matches > 1 Then Err.Raise vbObjectError + 2307, , "Duplicate asset records exist for this serial number. Correct them before processing."
         result("Row") = found
         result("Serial") = SafeText(records(found, 1))
-        result("AssetType") = Trim$(SafeText(records(found, 3)))
+        result("AssetType") = Trim$(SafeText(records(found, 2)))
         If action = "Find Units" Then
-            result("Location") = SafeText(records(found, 5))
-            result("Bin") = SafeText(records(found, 4))
+            result("Location") = SafeText(records(found, 4))
+            result("Bin") = SafeText(records(found, 3))
             result("Success") = True
             Exit Function
         End If
         If action = "Check In Units" Then
-            If Not SameText(records(found, 6), "Stock Out") Then Err.Raise vbObjectError + 2308, , "Only Stock Out units can be checked in."
+            If Not SameText(records(found, 5), "Stock Out") Then Err.Raise vbObjectError + 2308, , "Only Stock Out units can be checked in."
             needsBin = True
         Else
-            If Not SameText(records(found, 6), "Stock In") Then Err.Raise vbObjectError + 2309, , "This unit must currently be Stock In."
+            If Not SameText(records(found, 5), "Stock In") Then Err.Raise vbObjectError + 2309, , "This unit must currently be Stock In."
         End If
         If action = "Assign Bins" Then
-            result("Location") = Trim$(SafeText(records(found, 5)))
+            result("Location") = Trim$(SafeText(records(found, 4)))
             needsBin = True
         End If
     End If
@@ -132,27 +132,20 @@ Public Function CommitScan(ByVal plan As Object, ByVal newBinConfirmed As Boolea
         FormatAddedAsset asset, table
         asset.Cells(1, 1).NumberFormat = "@"
         asset.Cells(1, 1).Value2 = current("Serial")
-        asset.Cells(1, 2).NumberFormat = "General"
-        asset.Cells(1, 2).Formula2 = "=A" & asset.Row
-        'Excel may adopt the serial cell's Text format when assigning a reference.
-        asset.Cells(1, 2).NumberFormat = "General"
-        asset.Cells(1, 2).Calculate
-        If Not asset.Cells(1, 2).HasFormula Or SafeText(asset.Cells(1, 2).Value2) <> current("Serial") Then _
-            Err.Raise vbObjectError + 2314, , "The barcode formula could not be calculated."
-        asset.Cells(1, 3).Value2 = current("AssetType")
-        asset.Cells(1, 6).Value2 = "Stock In"
+        asset.Cells(1, 2).Value2 = current("AssetType")
+        asset.Cells(1, 5).Value2 = "Stock In"
     Else
         Set asset = table.DataBodyRange.Rows(current("Row"))
         previous = asset.Formula2
         changed = True
     End If
-    If current("Action") <> "Assign Bins" Then asset.Cells(1, 5).Value2 = current("Location")
+    If current("Action") <> "Assign Bins" Then asset.Cells(1, 4).Value2 = current("Location")
     If current("Action") = "Check Out Units" Then
-        asset.Cells(1, 4).ClearContents
-        asset.Cells(1, 6).Value2 = "Stock Out"
+        asset.Cells(1, 3).ClearContents
+        asset.Cells(1, 5).Value2 = "Stock Out"
     Else
-        If CLng(current("Bin")) > 0 Then asset.Cells(1, 4).Value2 = current("Bin") Else asset.Cells(1, 4).ClearContents
-        If current("Action") = "Check In Units" Then asset.Cells(1, 6).Value2 = "Stock In"
+        If CLng(current("Bin")) > 0 Then asset.Cells(1, 3).Value2 = current("Bin") Else asset.Cells(1, 3).ClearContents
+        If current("Action") = "Check In Units" Then asset.Cells(1, 5).Value2 = "Stock In"
     End If
     AuditCapture Sh, current("Action"), transaction
     refresh_pivot_tables
@@ -249,5 +242,8 @@ Public Sub ShowInventory()
     If Not AuditReady() Then InitializeInventory
     If frmInventory.Visible Then frmInventory.Hide
     frmInventory.Show vbModeless
+    'Move focus away and back so the modeless input regains keyboard focus.
+    frmInventory.cmdClose.SetFocus
+    frmInventory.FocusScanner
 End Sub
 

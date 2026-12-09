@@ -73,4 +73,22 @@ Public Sub RestoreProtection(ByVal Sh As Worksheet, ByVal state As Variant)
     Sh.EnableSelection = state(3)
 End Sub
 
+Public Sub ReprotectInventorySheets()
+    ReprotectSheet "Assets"
+    ReprotectSheet "Reports"
+    ReprotectSheet "Change Log"
+End Sub
+
+Private Sub ReprotectSheet(ByVal sheetName As String)
+    Dim Sh As Worksheet, state As Variant
+    'Protection is best effort. Each sheet is independent and save may continue.
+    On Error Resume Next
+    Set Sh = ThisWorkbook.Worksheets(sheetName)
+    If Sh Is Nothing Then Exit Sub
+    If Sh.ProtectContents Then Exit Sub
+    state = ReadProtection(Sh)
+    state(0) = True: state(1) = True: state(2) = True
+    RestoreProtection Sh, state
+    On Error GoTo 0
+End Sub
 

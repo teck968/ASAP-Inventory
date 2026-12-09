@@ -51,10 +51,10 @@ Private Sub CheckRollback(ByVal reuse As Boolean, Optional ByVal initiallyEmpty 
     If initiallyEmpty Then
         TestExpect "First-row failure leaves empty inventory", t.DataBodyRange Is Nothing And Len(SafeText(sh.Range("A2").Value2)) = 0
     Else
-        TestExpect title & ": rollback preserves existing record", sh.Range("A2").Value2 = "_APPEND_SEED" And sh.Range("C2").Value2 = TestAssetType
+        TestExpect title & ": rollback preserves existing record", sh.Range("A2").Value2 = "_APPEND_SEED" And sh.Range("B2").Value2 = TestAssetType
     End If
     If reuse Then
-        For c = 1 To 6
+        For c = 1 To 5
             TestExpect "Rollback restores empty contents column " & c, Len(SafeText(asset.Cells(1, c).Formula2)) = 0
             TestExpect "Rollback restores formats column " & c, asset.Cells(1, c).NumberFormat = "0.00" And asset.Cells(1, c).Font.Name = "Arial" And asset.Cells(1, c).Font.Size = 14 And asset.Cells(1, c).HorizontalAlignment = xlRight And asset.Cells(1, c).VerticalAlignment = xlBottom
         Next c

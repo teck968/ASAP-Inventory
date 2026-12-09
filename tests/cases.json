@@ -98,6 +98,42 @@
       "Suite": "Scanner",
       "Module": "modTestScanner",
       "Procedure": "RunCase"
+    },
+    {
+      "Name": "SaveProtection",
+      "Suite": "Protection",
+      "Module": "modTestProtection",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "ProtectionFailure",
+      "Suite": "Protection",
+      "Module": "modTestProtection",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "InventoryLifecycle",
+      "Suite": "Inventory",
+      "Module": "modTestInventory",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "CompactLayout",
+      "Suite": "Scanner",
+      "Module": "modTestScanner",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "PivotDetails",
+      "Suite": "Scanner",
+      "Module": "modTestScanner",
+      "Procedure": "RunCase"
+    },
+    {
+      "Name": "ScannerFocus",
+      "Suite": "Scanner",
+      "Module": "modTestScanner",
+      "Procedure": "RunCase"
     }
   ]
 }

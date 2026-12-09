@@ -3,7 +3,7 @@ Option Explicit
 Public Function RunCase(ByVal caseName As String) As String
     Dim t As ListObject, sh As Worksheet, asset As Range, original As Variant, initialRowCount As Long, last As Long
     Dim before As Long, i As Long, plan As Object, outcome As Object, originalProtection As Boolean, savedProtection As Variant
-    Dim report As Worksheet, capacities As Object
+    Dim report As Worksheet, capacities As Object, destinations As Object, keys As Variant, destination As String
     On Error GoTo Failed
     TestBegin caseName
     Set sh = ThisWorkbook.Worksheets("Assets")
@@ -35,7 +35,7 @@ Public Function RunCase(ByVal caseName As String) As String
             TestExpect "Extends after all trailing slots are filled", asset.Row = 6 And t.ListRows.Count = 5
     Case "InteriorGap"
         TestFixture 4
-            sh.Range("A4:F4").Value2 = Array("_LATER_SEED", "_LATER_SEED", TestAssetType, 1, TestLocation, "Stock In")
+            sh.Range("A4:E4").Value2 = Array("_LATER_SEED", TestAssetType, 1, TestLocation, "Stock In")
             InitializeInventory
             Set asset = TestAddedUnit("_APPEND_INTERIOR")
             TestExpect "Interior gap retained; add follows the last record", asset.Row = 5 And Len(SafeText(sh.Range("A3").Value2)) = 0 And sh.Range("A4").Value2 = "_LATER_SEED"
@@ -86,7 +86,7 @@ Public Function RunCase(ByVal caseName As String) As String
             sh.Range("A4").ClearContents
     Case "Filtered"
         TestFixture 4
-            sh.Range("A3:F3").Value2 = Array("_HIDDEN_SEED", "_HIDDEN_SEED", TestAssetType, 1, TestLocation, "Stock In")
+            sh.Range("A3:E3").Value2 = Array("_HIDDEN_SEED", TestAssetType, 1, TestLocation, "Stock In")
             TestAssetsTable().Range.AutoFilter field:=1, Criteria1:="_APPEND_SEED"
             InitializeInventory
             Set asset = TestAddedUnit("_APPEND_FILTERED")
@@ -95,7 +95,34 @@ Public Function RunCase(ByVal caseName As String) As String
         TestFixture 2
             Set capacities = InventoryTypes()
             Set asset = TestAddedUnit("_APPEND_AUTOBIN", True)
-            TestExpect "Automatic bin allocation works with a reused row", asset.Row = 3 And asset.Cells(1, 4).Value2 = IIf(CDbl(capacities(TestAssetType)) = 1, 2, 1) And TestAssetsTable().ListRows.Count = 2
+            TestExpect "Automatic bin allocation works with a reused row", asset.Row = 3 And asset.Cells(1, 3).Value2 = IIf(CDbl(capacities(TestAssetType)) = 1, 2, 1) And TestAssetsTable().ListRows.Count = 2
+    Case "InventoryLifecycle"
+        TestFixture 0, False
+        Set plan = PrepareScan("Add Units", "_LIFECYCLE", TestAssetType, TestLocation, True)
+        TestExpect "Empty inventory requires new-bin confirmation", plan("Success") And plan("RequiresConfirmation")
+        before = LogLastRow()
+        Set outcome = CommitScan(plan, False)
+        TestExpect "Declined bin changes no records or audit entries", Not outcome("Success") And TestAssetsTable().ListRows.Count = 0 And LogLastRow() = before
+        Set asset = TestAddedUnit("_LIFECYCLE", True)
+        TestExpect "Confirmed add assigns first bin", asset.Cells(1, 3).Value2 = 1
+        Set plan = PrepareScan("Find Units", "_LIFECYCLE")
+        Set outcome = CommitScan(plan, False)
+        TestExpect "Find selects the correct record", outcome("Success") And Selection.Row = asset.Row And ActiveSheet.Name = "Assets"
+        Set destinations = DestinationLocations(): keys = destinations.Keys: destination = CStr(keys(0))
+        Set plan = PrepareScan("Check Out Units", "_LIFECYCLE", "", destination)
+        Set outcome = CommitScan(plan, False)
+        TestExpect "Checkout updates the correct five-column fields", outcome("Success") And asset.Cells(1, 2).Value2 = TestAssetType And Len(SafeText(asset.Cells(1, 3).Value2)) = 0 And asset.Cells(1, 4).Value2 = destination And asset.Cells(1, 5).Value2 = "Stock Out"
+        TestExpect "Audit still identifies asset type after column removal", ThisWorkbook.Worksheets("Change Log").Cells(LogLastRow(), 10).Value2 = TestAssetType
+        Set plan = PrepareScan("Check In Units", "_LIFECYCLE", "", TestLocation)
+        Set outcome = CommitScan(plan, True)
+        TestExpect "Checkin restores location stock and bin", outcome("Success") And asset.Cells(1, 3).Value2 = 1 And asset.Cells(1, 4).Value2 = TestLocation And asset.Cells(1, 5).Value2 = "Stock In"
+        Set plan = PrepareScan("Assign Bins", "_LIFECYCLE")
+        Set outcome = CommitScan(plan, True)
+        TestExpect "Bin reassignment preserves location and type", outcome("Success") And asset.Cells(1, 3).Value2 = 1 And asset.Cells(1, 4).Value2 = TestLocation And asset.Cells(1, 2).Value2 = TestAssetType
+        before = LogLastRow()
+        Set plan = PrepareScan("Check In Units", "_LIFECYCLE", "", TestLocation)
+        Set outcome = CommitScan(plan, True)
+        TestExpect "Invalid state changes neither asset nor history", Not outcome("Success") And LogLastRow() = before And asset.Cells(1, 5).Value2 = "Stock In"
     Case "Duplicate"
         TestFixture 2
             Set asset = TestAddedUnit("_APPEND_AUTOBIN", True)

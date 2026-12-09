@@ -20,7 +20,11 @@ Create a single VBA UserForm containing five tabs in the following order:
 
 Each tab shall contain a serial number input field capable of receiving input from a barcode scanner.
 
+Use a compact, fixed-size form. Remove unnecessary spacing while retaining all controls and all five operations. Keep ordinary text at 10 points, the title at 13 points, and bold status feedback at 18 points. Do not reduce text zoom to fit the window. Keep result lists scrollable and show their column headings and running counts. Fit the status area to the current message so single-line feedback does not reserve a blank second line. Allow wrapped feedback to use its existing two-line height by adjusting the results area within the fixed frame. Size the frame from the usable control layout rather than a percentage of the screen. The saved form in the VBA editor shall have normal dimensions consistent with its runtime layout.
+
 Provide two ways to open the form from Assets: an `Open Inventory Scanner` button with centered text, and double-clicking a worksheet cell. Double-clicking shall open the form instead of entering cell edit mode.
+
+Opening or reopening the form through either entry point shall send keyboard input to the active tab's serial number field without requiring a click or Tab key. Changing operation tabs shall select that tab's serial number field.
 
 ### 2.2 Barcode Processing
 
@@ -79,7 +83,7 @@ The Add Units, Check In Units, Check Out Units, and Assign Bins tabs shall each 
 7. Set IN/OUT to `Stock In`.
 8. If bin assignment is enabled, record BIN # and inform the technician of the assigned bin; otherwise leave BIN # unassigned.
 
-New rows shall use the established column fonts and alignment. Store serial numbers as text to preserve leading zeros. The Barcodes cell shall contain an actual formula that evaluates to the serial number, use General number formatting, and retain the existing barcode font. Verify the calculated value before accepting the new unit. PivotTable drill-through shall show the evaluated barcode value rather than literal formula text.
+New rows shall use the established column fonts and alignment. Store serial numbers as text to preserve leading zeros. The Assets table shall contain these five columns in order: `SERIAL`, `TYPE`, `BIN #`, `Location`, and `IN/Out`. Remove the `Barcodes` column entirely. Do not generate a replacement barcode formula column. Serial-number scanning shall continue to work. Preserve the remaining records, settings, existing change history, and report results when removing the column. Update inventory operations, audit field identification, report sources, and drill-through to use the five-column table.
 
 **Validation**
 
@@ -274,6 +278,8 @@ Preserve the existing workbook functionality, including:
 Inventory operations performed through VBA shall remain compatible with the existing PivotTable refresh mechanism.
 
 Do not introduce a refresh triggered solely by activation of the Reports worksheet.
+
+On workbook save, re-protect Assets, Reports, and Change Log without a password if any of those sheets is unprotected. Retain each sheet's intended selection, formatting, filtering, sorting, and PivotTable permissions. Keep inventory macros and report refresh compatible with protection. Leave already protected sheets unchanged. Attempt each sheet independently. If re-protection fails, continue saving without a warning. Preserve the existing behavior that cancels saving when change logging fails.
 
 ## 7. Acceptance Criteria
 

@@ -46,11 +46,16 @@ The original source, accepted releases, and existing development file remain unc
 - `vba/modTestInventory.bas`: inventory operations and data preservation cases.
 - `vba/modTestAudit.bas`: transaction failure and rollback cases.
 - `vba/modTestScanner.bas`: scanner submission and resulting reports.
+- `vba/modTestProtection.bas`: passwordless re-protection, retained permissions, and independent failure handling.
 - `scripts/VbaTestSource.psm1`: prepares native identifier casing while preserving strings and apostrophe comments. The installed helper still requires exact inserted source.
 
 Each suite exposes `RunCase(caseName)`. Every case starts explicitly, sets up the data it needs, makes behavior assertions, and returns a structured text result. Fixture choices such as forced protection are explicit. They are not assumptions about the user's workbook. Real inventory records are read only by the current-data case; they are never exported into source files.
 
-These suites contain the blank-row regression scenarios. Older allocation, pivot-detail, and broader application tests are retained in local development resources and are not distributed in this repository. Migrate or invoke their relevant coverage when working on those capabilities; this catalog does not claim to cover every inventory feature.
+These suites contain the blank-row regression scenarios. `InventoryLifecycle` covers all five inventory operations after removal of the Barcodes column, declined new-bin confirmation, invalid-state rejection, and audit asset-type identification. `CompactLayout` checks the fixed frame, readable fonts, all five tabs, usable buttons, scrollable results, runtime control bounds, and layout transitions between short and wrapped feedback. `PivotDetails` checks native drill-through, five-column detail records, temporary-sheet identification, and cleanup for all three reports. `SaveProtection` and `ProtectionFailure` check passwordless re-protection of Assets, Reports, and Change Log, retained permissions, and independent failure handling. Older allocation, pivot-detail, and broader application tests are retained in local development resources and are not distributed in this repository. Migrate or invoke their relevant coverage when working on those capabilities; this catalog does not claim to cover every inventory feature.
+
+The local enhancement evidence also tests the actual native Excel Save command on guarded disposable copies, including Change Log alone being unprotected and a missing-sheet failure that permits saving silently. A programmatic `Workbook.Save` was observed to run the event while ignoring protection changes in this Excel build. Do not substitute that call for the native-command check when diagnosing save-time protection. The shared runner does not save its fixture changes.
+
+`ScannerFocus` checks the selected control inside the form on opening, tab changes, and reopening. It does not prove that Windows delivers keystrokes there. Verify immediate typing without clicking the form in a supervised check through the worksheet launch paths. The focus correction switches to another form control and back after showing the modeless form; a supervised worksheet double-click check confirmed immediate typing in the serial field.
 
 For local installations retaining `.inventory-dev-work/fix-asset-append.ps1`, that compatibility command forwards to this runner. It does not reapply production code or own another validation lifecycle. The compatibility wrapper is not distributed in this repository.
 
@@ -66,7 +71,7 @@ Case failures stop the selected run. Synthetic data and log entries remain only 
 
 Use the guarded workflow to save actual production changes and verify their source. Then use final mode for the selected affected regression cases. Broaden the selection when the change or an unresolved concern warrants it. Whole-workbook preservation checks remain appropriate for changes that could affect user content or workbook objects; they are not a substitute for behavior checks.
 
-The blank-row fix remains pending release approval. Its regression cases require a development workbook containing that correction; unmodified v1.0.0 is not expected to pass all cases. Running tests does not change application workbooks or create a release.
+The development changes remain pending release approval. The current catalog requires the five-column development workbook, including the blank-row correction; unmodified v1.0.0 is not expected to pass all cases. Running tests does not change application workbooks or create a release.
 
 ## Files retained after a run
 

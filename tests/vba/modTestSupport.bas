@@ -75,9 +75,9 @@ Public Function TestAddedUnit(ByVal serial As String, Optional ByVal automaticBi
 End Function
 
 Public Sub TestCheckRecord(ByVal asset As Range, ByVal serial As String)
-    TestExpect serial & ": complete record", asset.Cells(1, 1).Value2 = serial And asset.Cells(1, 3).Value2 = TestAssetType And asset.Cells(1, 5).Value2 = TestLocation And asset.Cells(1, 6).Value2 = "Stock In"
-    TestExpect serial & ": calculated barcode", asset.Cells(1, 2).HasFormula And asset.Cells(1, 2).Formula2 = "=A" & asset.Row And asset.Cells(1, 2).Value2 = serial
-    TestExpect serial & ": serial and barcode formats", asset.Cells(1, 1).NumberFormat = "@" And asset.Cells(1, 2).NumberFormat = "General"
+    TestExpect serial & ": complete record", asset.Cells(1, 1).Value2 = serial And asset.Cells(1, 2).Value2 = TestAssetType And asset.Cells(1, 4).Value2 = TestLocation And asset.Cells(1, 5).Value2 = "Stock In"
+    TestExpect serial & ": serial remains text", asset.Cells(1, 1).NumberFormat = "@" And VarType(asset.Cells(1, 1).Value2) = vbString
+    TestExpect serial & ": five asset columns", TestAssetsTable().ListColumns.Count = 5 And TestAssetsTable().ListColumns(2).Name = "TYPE"
 End Sub
 
 Public Function TestMatchesOriginal(ByVal original As Variant, ByVal fixtureRowCount As Long) As Boolean
@@ -100,14 +100,14 @@ End Function
 Public Sub TestCheckAddLog(ByVal start As Long, ByVal serial As String, ByVal rowNumber As Long)
     Dim log As Worksheet, r As Long, transaction As String, fields As Object
     Set log = ThisWorkbook.Worksheets("Change Log")
-    TestExpect serial & ": exactly five direct edits logged", LogLastRow() = start + 5
+    TestExpect serial & ": exactly four direct edits logged", LogLastRow() = start + 4
     transaction = log.Cells(start + 1, 4).Value2
     Set fields = TextDictionary()
     For r = start + 1 To LogLastRow()
         TestExpect serial & ": log action and transaction " & r - start, log.Cells(r, 5).Value2 = "Add Units" And log.Cells(r, 6).Value2 = "Assets" And log.Cells(r, 9).Value2 = serial And log.Cells(r, 4).Value2 = transaction
         fields(log.Cells(r, 7).Value2) = True
     Next r
-    TestExpect serial & ": log addresses match reused row", fields.Exists("A" & rowNumber) And fields.Exists("B" & rowNumber) And fields.Exists("C" & rowNumber) And fields.Exists("E" & rowNumber) And fields.Exists("F" & rowNumber)
+    TestExpect serial & ": log addresses match reused row", fields.Exists("A" & rowNumber) And fields.Exists("B" & rowNumber) And fields.Exists("D" & rowNumber) And fields.Exists("E" & rowNumber)
 End Sub
 
 Public Sub TestFixture(ByVal fixtureRowCount As Long, Optional ByVal seed As Boolean = True, Optional ByVal protectedFixture As Boolean = False)
@@ -119,14 +119,14 @@ Public Sub TestFixture(ByVal fixtureRowCount As Long, Optional ByVal seed As Boo
     sh.Unprotect Password:=""
     If t.AutoFilter.FilterMode Then t.AutoFilter.ShowAllData
     If Not t.DataBodyRange Is Nothing Then t.DataBodyRange.ClearContents
-    t.Resize sh.Range("A1:F" & Application.Max(2, fixtureRowCount + 1))
+    t.Resize sh.Range("A1:E" & Application.Max(2, fixtureRowCount + 1))
     If Not t.DataBodyRange Is Nothing Then t.DataBodyRange.ClearContents
     If fixtureRowCount = 0 Then
         Do While t.ListRows.Count > 0
             t.ListRows(1).Delete
         Loop
     ElseIf seed Then
-        sh.Range("A2:F2").Value2 = Array("_APPEND_SEED", "_APPEND_SEED", TestAssetType, 1, TestLocation, "Stock In")
+        sh.Range("A2:E2").Value2 = Array("_APPEND_SEED", TestAssetType, 1, TestLocation, "Stock In")
     End If
     RestoreProtection sh, initialAssetsState
     If protectedFixture Then sh.Protect Password:="", UserInterfaceOnly:=True, AllowFiltering:=True

@@ -141,9 +141,9 @@ Private Sub AppendChanges(ByVal Sh As Worksheet, ByVal oldContents As Object, By
         serial = vbNullString: assetType = vbNullString
         If Sh.Name = "Assets" And field.Row > 1 Then
             serial = SafeText(Sh.Cells(field.Row, 1).Value2)
-            assetType = SafeText(Sh.Cells(field.Row, 3).Value2)
+            assetType = SafeText(Sh.Cells(field.Row, 2).Value2)
             If Len(serial) = 0 Then serial = SafeText(AtAddress(oldContents, Sh.Cells(field.Row, 1).Address))
-            If Len(assetType) = 0 Then assetType = SafeText(AtAddress(oldContents, Sh.Cells(field.Row, 3).Address))
+            If Len(assetType) = 0 Then assetType = SafeText(AtAddress(oldContents, Sh.Cells(field.Row, 2).Address))
         End If
         output(Row, 1) = CDbl(Now)
         output(Row, 2) = Environ$("USERNAME"): output(Row, 3) = Environ$("COMPUTERNAME")
@@ -227,5 +227,3 @@ Failed:
     Application.EnableEvents = oldEvents: InventoryBusy = False
     Err.Raise Err.Number, "Change logging before save", Err.Description
 End Sub
-
-

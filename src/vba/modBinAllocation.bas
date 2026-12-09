@@ -23,14 +23,14 @@ Public Function PlanBin(ByVal records As Variant, ByVal assetType As String, _
     Set bins = TextDictionary()
     If IsArray(records) Then
         For Row = LBound(records, 1) To UBound(records, 1)
-            If SameText(records(Row, 5), inventoryLocation) And SameText(records(Row, 3), assetType) _
-               And SameText(records(Row, 6), "Stock In") Then
-                If Len(Trim$(SafeText(records(Row, 4)))) > 0 Then
-                    If Not PositiveWholeNumber(records(Row, 4)) Then
+            If SameText(records(Row, 4), inventoryLocation) And SameText(records(Row, 2), assetType) _
+               And SameText(records(Row, 5), "Stock In") Then
+                If Len(Trim$(SafeText(records(Row, 3)))) > 0 Then
+                    If Not PositiveWholeNumber(records(Row, 3)) Then
                         result("Reason") = "An existing " & assetType & " unit at this location has an invalid bin number."
                         Exit Function
                     End If
-                    Number = CLng(records(Row, 4))
+                    Number = CLng(records(Row, 3))
                     If Not bins.Exists(CStr(Number)) Then bins.Add CStr(Number), 0&
                     bins(CStr(Number)) = CLng(bins(CStr(Number))) + 1
                 End If
@@ -40,8 +40,8 @@ Public Function PlanBin(ByVal records As Variant, ByVal assetType As String, _
     For Each key In bins.Keys
         occupancy = CLng(bins(key))
         If excludedRow > 0 And IsArray(records) Then
-            If SameText(records(excludedRow, 5), inventoryLocation) And SameText(records(excludedRow, 3), assetType) _
-               And SameText(records(excludedRow, 6), "Stock In") And SameText(records(excludedRow, 4), key) Then
+            If SameText(records(excludedRow, 4), inventoryLocation) And SameText(records(excludedRow, 2), assetType) _
+               And SameText(records(excludedRow, 5), "Stock In") And SameText(records(excludedRow, 3), key) Then
                 occupancy = occupancy - 1
             End If
         End If
@@ -99,5 +99,3 @@ Public Function NewResult() As Object
     NewResult.Add "Success", False
     NewResult.Add "Reason", vbNullString
 End Function
-
-

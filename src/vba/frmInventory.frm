@@ -1,10 +1,10 @@
 VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} frmInventory 
    Caption         =   "ASAP Inventory"
-   ClientHeight    =   3.67740e5
+   ClientHeight    =   7695
    ClientLeft      =   2295
    ClientTop       =   6975
-   ClientWidth     =   2.45505e5
+   ClientWidth     =   10800
    OleObjectBlob   =   "frmInventory.frx":0000
    StartUpPosition =   1  'CenterOwner
 End
@@ -18,7 +18,8 @@ Private processing As Boolean
 
 Private Sub UserForm_Initialize()
     Dim control As Object, page As Object, pageIndex As Long
-    Me.Width = 760: Me.Height = 510
+    Me.Width = 552: Me.Height = 414
+    Me.Zoom = 100
     For Each control In Me.Controls
         control.Font.Name = "Segoe UI": control.Font.Size = 10
     Next control
@@ -32,6 +33,7 @@ Private Sub UserForm_Initialize()
             .Font.Size = 18: .Font.Bold = True
             .WordWrap = True
         End With
+        ArrangeFeedback pageIndex
     Next pageIndex
     lblTitle.Caption = "ASAP Inventory - scan a unit, press Enter or click OK"
     lblTitle.Font.Size = 13: lblTitle.Font.Bold = True
@@ -42,16 +44,6 @@ Private Sub UserForm_Initialize()
 End Sub
 
 Private Sub FitToWindow()
-    Dim factor As Double, insideW As Double, insideH As Double, borderW As Double, borderH As Double
-    insideW = Me.InsideWidth: insideH = Me.InsideHeight
-    borderW = Me.Width - insideW: borderH = Me.Height - insideH
-    factor = Application.Min(1, (Application.Width - 40 - borderW) / insideW, _
-        (Application.Height - 40 - borderH) / insideH)
-    If factor < 1 And factor > 0 Then
-        Me.Zoom = Int(factor * 100)
-        Me.Width = insideW * Me.Zoom / 100 + borderW
-        Me.Height = insideH * Me.Zoom / 100 + borderH
-    End If
     Me.StartUpPosition = 0
     Me.Left = Application.Left + (Application.Width - Me.Width) / 2
     Me.Top = Application.Top + (Application.Height - Me.Height) / 2
@@ -139,6 +131,29 @@ Private Sub SetFeedback(ByVal page As Long, ByVal success As Boolean, ByVal mess
         .Caption = message
         If success Then .ForeColor = RGB(0, 110, 55) Else .ForeColor = RGB(180, 30, 30)
     End With
+    ArrangeFeedback page
+End Sub
+
+Private Sub ArrangeFeedback(ByVal page As Long)
+    Dim feedback As MSForms.label, resultList As MSForms.ListBox
+    Dim feedbackWidth As Single, headingTop As Single, resultBottom As Single, col As Long
+    Set feedback = tabs.Pages(page).Controls("lblFeedback" & page)
+    feedbackWidth = feedback.Width
+    'Measure at the existing font size, then restore the fixed message width.
+    feedback.AutoSize = True
+    feedback.Width = feedbackWidth
+    feedback.AutoSize = False
+    feedback.Width = feedbackWidth
+    feedback.Height = Application.Max(24, Application.Min(48, feedback.Height))
+    If page = 0 Then Exit Sub
+    headingTop = feedback.Top + feedback.Height + 4
+    For col = 0 To IIf(page = 3, 2, 3)
+        tabs.Pages(page).Controls("lblHeader" & page & "_" & col).Top = headingTop
+    Next col
+    Set resultList = tabs.Pages(page).Controls("lstResults" & page)
+    resultBottom = tabs.Pages(page).Controls("lblCount" & page).Top - 8
+    resultList.Top = headingTop + 18
+    resultList.Height = resultBottom - resultList.Top
 End Sub
 
 Private Function ScannerControl(ByVal page As Long) As MSForms.TextBox
@@ -211,5 +226,4 @@ End Sub
 Private Sub cmdClose_Click()
     Unload Me
 End Sub
-
 

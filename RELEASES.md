@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Rename the project from WES3-Inventory to ASAP-Inventory.
+- Compact the fixed-size scanner form while retaining readable text and all five operations. Shorten the frame and fit the status area to the current message, reclaiming the blank second line for the results when feedback is short. Correct the oversized saved form dimensions in the VBA editor.
+- Give the serial number field keyboard focus when the modeless scanner form opens, while preserving the saved form layout and fonts.
+- Re-protect Assets, Reports, and Change Log without a password on save when unprotected. Retain intended permissions and continue saving silently if protection fails.
+- Remove the Barcodes column from Assets. Update inventory operations, bin allocation, audit field identification, report fields, and regression cases for the five-column table. Preserve serial-number scanning and existing history.
 - Add Units reuses empty trailing rows in the Assets table instead of leaving a gap. Handles an empty inventory without adding an extra blank row.
 - Updated the inventory scanner, error message titles, and internal temporary detail sheet names to use ASAP branding.
 - Change Log sheet protection no longer requires a password. Direct value and formula edits continue to be logged.
