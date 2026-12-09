@@ -1,4 +1,4 @@
-# ASAP Inventory — v1.0.0
+# ASAP Inventory — v2.0.0
 
 Excel VBA inventory automation for ASAP units. This project contains application source, requirements, developer tools, and regression tests.
 
@@ -64,9 +64,9 @@ F2C795EB50113E9428F496AEDF870B245D3908897CD2C85FA318DCD25BF24388
 
 ## Working with Excel
 
-The current development workbook is `assets/workbooks/Inventory-dev.xlsm`. The populated local versioned workbook is `assets/workbooks/Inventory-v1.0.0.xlsm`. Do development and testing on protected separate copies, following [AGENTS.md](AGENTS.md) and the [guarded workflow](tools/excel-vba/guarded-workflow.md).
+The accepted local application workbook is `assets/workbooks/Inventory-v2.0.0.xlsm`. Create a separate `Inventory-dev.xlsm` for further development. Develop and test on protected separate copies, following [AGENTS.md](AGENTS.md) and the [guarded workflow](tools/excel-vba/guarded-workflow.md).
 
-The unreleased development workbook uses a compact fixed-size scanner, re-protects Assets, Reports, and Change Log on save, and removes the Barcodes column. Its Assets table has five columns. The accepted 1.0.0 workbooks remain unchanged and retain the original six-column layout.
+Version 2.0.0 uses a compact fixed-size scanner, gives the serial input keyboard focus on opening, re-protects Assets, Reports, and Change Log on save, and removes the Barcodes column. Its Assets table has five columns. The accepted 1.0.0 workbooks remain unchanged and retain the original six-column layout.
 
 The native exports in `src/vba/` make code and form changes visible in Git. They do not provide a complete workbook build: sheet contents, table definitions, styles, and PivotTable definitions are not reconstructed by an automated build process.
 
@@ -80,10 +80,10 @@ List available tests without opening Excel:
 ./tests/Invoke-InventoryTests.ps1 -List
 ```
 
-Run a selected case against the local development workbook:
+Run a selected case against a guarded disposable copy of the local release:
 
 ```powershell
-./tests/Invoke-InventoryTests.ps1 -Case HeaderOnly
+./tests/Invoke-InventoryTests.ps1 -SourcePath assets/workbooks/Inventory-v2.0.0.xlsm -Case HeaderOnly
 ```
 
 ## Source files
@@ -106,4 +106,6 @@ Historical release reports retain the paths recorded when they were generated.
 
 ## Release information
 
-`RELEASES.md` stays at the root so the release history is easy to find. The workbook ZIP under `assets/releases/` contains the original v1.0.0 release. Its `.release.json` record identifies the version, workbook fingerprint, and validation results. Original validation reports are under `assets/reports/`.
+`RELEASES.md` stays at the root so the release history is easy to find. Local workbook ZIPs and `.release.json` records under `assets/releases/` identify each accepted version, workbook fingerprint, and validation results. Local validation reports are under `assets/reports/`.
+
+GitHub releases contain source and documentation only. Excel workbooks and operational inventory data remain local. Version 2.0.0 passed 22 regression cases and 349 checks, plus native Save checks. The saved form layout and fonts were preserved.

@@ -1,6 +1,8 @@
 # Release history
 
-## Unreleased
+## 2.0.0 — December 9, 2026
+
+This major release changes Assets from six columns to five by removing Barcodes. The exported VBA requires the matching workbook structure; importing source alone does not migrate a 1.0.0 workbook.
 
 - Rename the project from WES3-Inventory to ASAP-Inventory.
 - Compact the fixed-size scanner form while retaining readable text and all five operations. Shorten the frame and fit the status area to the current message, reclaiming the blank second line for the results when feedback is short. Correct the oversized saved form dimensions in the VBA editor.

@@ -71,7 +71,7 @@ Case failures stop the selected run. Synthetic data and log entries remain only 
 
 Use the guarded workflow to save actual production changes and verify their source. Then use final mode for the selected affected regression cases. Broaden the selection when the change or an unresolved concern warrants it. Whole-workbook preservation checks remain appropriate for changes that could affect user content or workbook objects; they are not a substitute for behavior checks.
 
-The development changes remain pending release approval. The current catalog requires the five-column development workbook, including the blank-row correction; unmodified v1.0.0 is not expected to pass all cases. Running tests does not change application workbooks or create a release.
+Version 2.0.0 passed all 22 cases and 349 checks in final mode. The catalog requires the five-column workbook, including the blank-row correction; unmodified v1.0.0 is not expected to pass all cases. Supply the accepted local release with `-SourcePath` or use a development copy. The runner creates its own guarded disposable workbook. Running tests does not change application workbooks or create a release.
 
 ## Files retained after a run
 
