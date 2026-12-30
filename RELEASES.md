@@ -1,5 +1,16 @@
 # ASAP Inventory release notes
 
+## 0.2.0 — experimental
+
+[Download 0.2.0](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.2.0).
+Batch 20: run Install.exe from the extracted Windows ZIP; the installed
+application and shortcut retain their existing names. The actual installed
+version appears in subdued grey at the bottom of the navigation. Ticker messages
+with a full announcement stay underlined to show they can be opened.
+
+Includes a signed update from 0.1.3 and the previously approved predecessors.
+No company inventory, backups or credentials are included. Source stays private.
+
 ## 0.1.3 — experimental
 
 [Download 0.1.3](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.1.3).
