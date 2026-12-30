@@ -1,5 +1,13 @@
 # ASAP Inventory release notes
 
+## 0.2.1 — experimental
+
+[Download 0.2.1](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.2.1).
+Automatic-update test target for 0.2.0. Application code, inventory behavior and
+database schema are unchanged; the version and build identity advance to allow
+the normal automatic-update mechanism to be evaluated. Includes a signed update
+from 0.2.0 and the approved previous public builds. No company data is included.
+
 ## 0.2.0 — experimental
 
 [Download 0.2.0](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.2.0).

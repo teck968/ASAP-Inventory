@@ -25,8 +25,9 @@ For a first installation or reinstallation, use **ASAPInventory-Windows.zip**.
 
 ## Experimental releases
 
-The current experimental package is **0.2.0**, containing Batch 20. For update
-testing, start with [0.1.3](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.1.3)
+The current experimental package is **0.2.1**, containing the same application
+code as 0.2.0 for automatic-update evaluation. For update testing, start with
+[0.2.0](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.2.0)
 in a separate test inventory, then use the application's update action to install
 the current release. Earlier downloads remain available and unchanged.
 
