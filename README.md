@@ -10,7 +10,7 @@ Windows installation packages, signed updates and release notes for ASAP Invento
 4. Use the installed ASAP Inventory shortcut to open the application.
 
 No GitHub account or sign-in is required. Keep all files from the ZIP together.
-When reinstalling, select the existing installation folder to preserve its inventory.
+When reinstalling, download the same release as the installed version and select the existing installation folder to preserve its inventory. Use the application update action to move to a newer release; setup does not bypass update compatibility checks.
 Do not delete the inventory data folder. Keep a verified backup before changing an installation.
 
 ## Updates
