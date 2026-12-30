@@ -1,5 +1,12 @@
 # ASAP Inventory release notes
 
+## 0.1.1 — experimental
+
+[Download 0.1.1](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.1.1).
+Clarifies the bundled matching-version reinstallation and download instructions.
+Inventory logic and database schema are unchanged. Includes a signed update from
+0.1.0. Evaluation uses fictional inventories; production acceptance is separate.
+
 ## 0.1.0 — experimental
 
 [Download 0.1.0](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.1.0).
