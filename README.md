@@ -24,6 +24,12 @@ For a first installation or reinstallation, use **ASAPInventory-Windows.zip**.
 
 ## Experimental releases
 
+For the fixed installation-and-update test, start with
+[0.1.2](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.1.2), then
+use the application's update action to install **0.1.3**. Both contain the update
+feedback fixes. Version 0.1.3 is a newer build of the same application code for
+testing the update path. The older 0.1.0 and 0.1.1 downloads do not contain these fixes.
+
 The initial releases are experimental and intended for evaluation with fictional
 inventory. Publication is not approval to replace an operational inventory.
 The application runs locally on Windows; downloading it does not provide access to

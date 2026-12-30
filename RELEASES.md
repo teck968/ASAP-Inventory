@@ -1,5 +1,23 @@
 # ASAP Inventory release notes
 
+## 0.1.3 — experimental
+
+[Download 0.1.3](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.1.3).
+Newer build of the same fixed application code as 0.1.2, for testing signed updates
+from 0.1.2. No additional feature or database-schema change.
+
+## 0.1.2 — experimental
+
+[Download 0.1.2](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.1.2).
+Fixed starting installer for installation-and-update evaluation. Prevents false
+Add Units errors from background draft reports during a program update. Keeps an
+animated progress indicator visible while installing, reconnecting and restoring
+unfinished work. Genuine uncertain-save recovery remains available.
+
+Install 0.1.2 into a separate test inventory, then update to 0.1.3 through the
+application. Neither release contains company inventory or credentials. Earlier
+releases remain unchanged.
+
 ## 0.1.1 — experimental
 
 [Download 0.1.1](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.1.1).
