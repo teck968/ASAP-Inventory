@@ -1,5 +1,18 @@
 # ASAP Inventory release notes
 
+## 0.3.0 — test prerelease
+
+[Download 0.3.0 for review](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.0).
+Adds interchangeable database adapters and locally verified PostgreSQL support.
+SQLite remains the default; existing inventories are not switched or migrated.
+PostgreSQL preparation includes protected connection settings, portable backup
+and restore operations, upgrade recovery and preserved submission retries.
+No hosted database or company data is included.
+
+This is a review prerelease, excluded from the normal automatic-update feed.
+Use a separate test installation with fictional data. Version 0.2.1 remains the
+latest ordinary release. No production release is being published.
+
 ## 0.2.1 — experimental
 
 [Download 0.2.1](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.2.1).

@@ -23,6 +23,17 @@ can be configured in Settings → Program updates.
 **ASAPInventory.update.zip** and **ASAPInventory.update.json** are files for the updater.
 For a first installation or reinstallation, use **ASAPInventory-Windows.zip**.
 
+## Test release for review
+
+[Download the **0.3.0 test release**](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.0).
+Use **ASAPInventory-Windows.zip**, extract it completely and run **Install.exe**.
+Review this prerelease in a separate test installation with fictional data.
+
+SQLite remains the default. This release adds interchangeable database adapters
+and locally verified PostgreSQL support; it does not move an existing inventory
+to PostgreSQL or configure hosting. It is excluded from automatic updates.
+The latest ordinary release remains **0.2.1**.
+
 ## Experimental releases
 
 The current experimental package is **0.2.1**, containing the same application
