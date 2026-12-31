@@ -23,6 +23,18 @@ can be configured in Settings → Program updates.
 **ASAPInventory.update.zip** and **ASAPInventory.update.json** are files for the updater.
 For a first installation or reinstallation, use **ASAPInventory-Windows.zip**.
 
+## Test release for review
+
+[Download the **0.3.1 Batch 22 test release**](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.1).
+It is a prerelease and is **excluded from automatic updates**. Production 0.3.0
+remains the latest ordinary release.
+
+Use **ASAPInventory-Windows.zip** for a separate test installation. To manually
+update an existing test installation, use **ASAPInventory.update.zip** through
+Maintenance → Program updates → Use a package supplied by the maintainer.
+Create a new test inventory to review the new daily-backup and automatic-update
+defaults; existing inventory settings are preserved.
+
 ## Current release
 
 [Download **0.3.0**](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.0).

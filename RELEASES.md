@@ -1,5 +1,16 @@
 # ASAP Inventory release notes
 
+## 0.3.1 — Batch 22 test prerelease
+
+[Download 0.3.1 for review](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.1).
+New inventories receive active daily backups and recommended automatic updates;
+existing inventory settings stay unchanged. Corrects the Windows Installed apps
+release version, wraps confirmation headings readably and preserves Home-card
+detail capacity with a separate counted overflow link.
+
+Excluded from automatic updates. Production 0.3.0 remains the latest ordinary
+release. SQLite remains the default. No company data or credentials are included.
+
 ## 0.3.0 — production
 
 [Download 0.3.0](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.0).
