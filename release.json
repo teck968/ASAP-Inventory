@@ -228,11 +228,11 @@
           },
           "signature": "ocJ4R004qTe1ogk0+NS3H+I9Q3fzjbcKG2WUI6OesDsW9GDgN6PvnRLl/JuIl4qZG7F3sz/1HRn3ctSPgFdSDA=="
         },
-        "status": "TEST",
+        "status": "PRODUCTION",
         "version": "0.4.0"
       }
     ],
-    "revision": 1798778083
+    "revision": 1798787657
   },
-  "signature": "IxlDXeo4t02plstA9PAVlNZL3ipMG1gJexyJoy2S9G4sACWsNHKp7ADqLjcGpulRYHEWzndHdBosn/cFYYFvDw=="
+  "signature": "zE3o3mxAOePIa3XjWl46FakANdQJ6lnyYzOlMbUvbcOQvT/PfIwEcyh/51//HxrfDMM1s6uxm05JS50QSfyuDw=="
 }
