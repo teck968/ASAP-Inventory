@@ -1,16 +1,16 @@
 # ASAP Inventory release notes
 
-## 0.4.0 — Batch 23 test prerelease
+## 0.4.0 — production
 
-[Download 0.4.0 for review](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.4.0).
-Adds TEST beside the webpage and Windows Installed apps version, with separately
-verified promotion status. Adds minimum-step approved production upgrade paths,
-durable progress, recovery and retained unfinished work across intermediate
-restarts. SQLite remains the default.
+[Download 0.4.0](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.4.0).
+Promoted after owner review using the exact test-release files, with no rebuild,
+asset replacement or tag movement. This is the current production update target.
 
-Excluded from automatic updates. Production 0.3.0 remains the latest ordinary
-release. Use a separate test installation, or supply the update package manually
-to a 0.3.0 or 0.3.1 test installation. No company data or credentials are included.
+Adds separately verified TEST/production status on the webpage and in Windows
+Installed apps. Adds minimum-step approved production upgrade paths, durable
+progress, recovery and retained unfinished work across intermediate restarts.
+SQLite remains the default. No company data or credentials are included.
+Production support starts at 0.3.0; earlier experimental releases are unsupported.
 
 ## 0.3.1 — Batch 22 test prerelease
 
@@ -20,8 +20,8 @@ existing inventory settings stay unchanged. Corrects the Windows Installed apps
 release version, wraps confirmation headings readably and preserves Home-card
 detail capacity with a separate counted overflow link.
 
-Excluded from automatic updates. Production 0.3.0 remains the latest ordinary
-release. SQLite remains the default. No company data or credentials are included.
+Excluded from automatic updates. At initial publication, production 0.3.0
+remained latest. SQLite remains the default. No company data or credentials are included.
 
 ## 0.3.0 — production
 
@@ -33,8 +33,8 @@ and restore operations, upgrade recovery and preserved submission retries.
 No hosted database or company data is included.
 
 Promoted to production after owner review, using the exact prerelease assets.
-Version 0.3.0 is now the latest ordinary release and is available through the
-normal automatic-update feed. Earlier release files remain unchanged.
+Version 0.3.0 was the production update target until 0.4.0 was promoted.
+Its reviewed release files remain unchanged.
 
 ## 0.2.1 — experimental
 

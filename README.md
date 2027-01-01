@@ -23,27 +23,23 @@ can be configured in Settings → Program updates.
 **ASAPInventory.update.zip** and **ASAPInventory.update.json** are files for the updater.
 For a first installation or reinstallation, use **ASAPInventory-Windows.zip**.
 
-## Test release for review
+## Current production release
 
-[Download the **0.4.0 Batch 23 test release**](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.4.0).
-It is a prerelease and is **excluded from automatic updates**. Production 0.3.0
-remains the latest ordinary release.
+[Download **0.4.0**](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.4.0).
+Promoted after review using the exact test-release files. It is available through
+the normal application update mechanism under each installation's saved settings.
+Production support starts at **0.3.0**. Earlier 0.1.0–0.2.1 experimental releases
+are unsupported; their existing files remain unchanged.
 
-Use **ASAPInventory-Windows.zip** for a separate test installation. To manually
-update a 0.3.0 or 0.3.1 test installation, use **ASAPInventory.update.zip** through
-Maintenance → Program updates → Use a package supplied by the maintainer.
-This release adds visible TEST labels and approved, resumable upgrade paths.
-The earlier [0.3.1 review download](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.1) remains unchanged.
+This release adds verified TEST/production labels and approved, resumable upgrade
+paths that preserve unfinished work. SQLite remains the default. It does not move
+an existing inventory to PostgreSQL or configure hosting.
 
-## Current release
+## Test releases
 
-[Download **0.3.0**](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.0).
-This is the production release, using the exact packages accepted after review.
-It is available through the normal application update mechanism.
-
-SQLite remains the default. This release adds interchangeable database adapters
-and locally verified PostgreSQL support; it does not move an existing inventory
-to PostgreSQL or configure hosting.
+[0.3.1 remains a test prerelease](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.1)
+and stays excluded from automatic updates. Version 0.4.0 has completed review
+and is now the production release.
 
 ## Earlier releases
 
