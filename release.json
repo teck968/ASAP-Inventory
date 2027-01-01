@@ -5,6 +5,30 @@
     "format": "asap-release-catalog-v1",
     "releases": [
       {
+        "chain_capable": true,
+        "metadata": {
+          "format": "asap-signed-update-v1",
+          "key_id": "asap-9fdda2055f95d82c321f46b866fd081eccb5d9d34e94d46a92075a39b1148097",
+          "payload": {
+            "build_id": "345c48733cb180a280b6da93e9e51f873a749053f73f33bcbb14d77177fe3b15",
+            "format": "asap-local-update-v1",
+            "from_builds": [
+              "b379c88725b7b3a0dd24e3d729ac4bc9889afb505fe1df3a6f9311caafc56f0a",
+              "7be203b274fa754ac346f1ad5458b24986d90cdcffd189b4b74d79103c291e4a"
+            ],
+            "package_sha256": "34ea651c78249fc5b35e565e8c8019f885be40ce67788f65fc63f384e1ec4e28",
+            "package_size": 52639491,
+            "package_url": "https://github.com/teck968/ASAP-Inventory/releases/download/app-v0.4.0/ASAPInventory.update.zip",
+            "platform": "Windows-x64",
+            "program_manifest_sha256": "0d13647f4d527e45f6647529c5f5f2262380ec28e9a39f7a199d71d7fdf800ed",
+            "sequence": 12
+          },
+          "signature": "ocJ4R004qTe1ogk0+NS3H+I9Q3fzjbcKG2WUI6OesDsW9GDgN6PvnRLl/JuIl4qZG7F3sz/1HRn3ctSPgFdSDA=="
+        },
+        "status": "PRODUCTION",
+        "version": "0.4.0"
+      },
+      {
         "chain_capable": false,
         "metadata": {
           "format": "asap-signed-update-v1",
@@ -213,26 +237,26 @@
           "format": "asap-signed-update-v1",
           "key_id": "asap-9fdda2055f95d82c321f46b866fd081eccb5d9d34e94d46a92075a39b1148097",
           "payload": {
-            "build_id": "345c48733cb180a280b6da93e9e51f873a749053f73f33bcbb14d77177fe3b15",
+            "build_id": "5782c82d72ec18dc05fa2b7564c61c0eb95e633555c6180c83e5cedb42454872",
             "format": "asap-local-update-v1",
             "from_builds": [
-              "b379c88725b7b3a0dd24e3d729ac4bc9889afb505fe1df3a6f9311caafc56f0a",
-              "7be203b274fa754ac346f1ad5458b24986d90cdcffd189b4b74d79103c291e4a"
+              "345c48733cb180a280b6da93e9e51f873a749053f73f33bcbb14d77177fe3b15",
+              "b379c88725b7b3a0dd24e3d729ac4bc9889afb505fe1df3a6f9311caafc56f0a"
             ],
-            "package_sha256": "34ea651c78249fc5b35e565e8c8019f885be40ce67788f65fc63f384e1ec4e28",
-            "package_size": 52639491,
-            "package_url": "https://github.com/teck968/ASAP-Inventory/releases/download/app-v0.4.0/ASAPInventory.update.zip",
+            "package_sha256": "248ee2bcfe96db92b5cb30fbf949730ca7e45c18b5053e6211ebf2bed8e3b80d",
+            "package_size": 52650561,
+            "package_url": "https://github.com/teck968/ASAP-Inventory/releases/download/app-v0.5.0/ASAPInventory.update.zip",
             "platform": "Windows-x64",
-            "program_manifest_sha256": "0d13647f4d527e45f6647529c5f5f2262380ec28e9a39f7a199d71d7fdf800ed",
-            "sequence": 12
+            "program_manifest_sha256": "eb3c31d753672ee561d0e10aa2aaab6f7632550af2f557ceba81035c9d9a14bd",
+            "sequence": 13
           },
-          "signature": "ocJ4R004qTe1ogk0+NS3H+I9Q3fzjbcKG2WUI6OesDsW9GDgN6PvnRLl/JuIl4qZG7F3sz/1HRn3ctSPgFdSDA=="
+          "signature": "Z4YLuBEZj82wpSkItp/3vYOyw/8RjkFPtYoyE7+6gzVbS5mUnldnRCW4mj1NHQ+6P4m6OxwyDgAhZGGSoxZRCQ=="
         },
-        "status": "PRODUCTION",
-        "version": "0.4.0"
+        "status": "TEST",
+        "version": "0.5.0"
       }
     ],
-    "revision": 1798787657
+    "revision": 1798843062
   },
-  "signature": "zE3o3mxAOePIa3XjWl46FakANdQJ6lnyYzOlMbUvbcOQvT/PfIwEcyh/51//HxrfDMM1s6uxm05JS50QSfyuDw=="
+  "signature": "sAPxZwQhP3yOvextLYd4pL+a8Zi5Hfyphdwaui+krFMxTcBIV4B3VhXTb+a9YFp0dtO+RXmOD+Yu99NP5pINDA=="
 }
