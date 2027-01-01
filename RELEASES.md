@@ -1,5 +1,17 @@
 # ASAP Inventory release notes
 
+## 0.4.0 — Batch 23 test prerelease
+
+[Download 0.4.0 for review](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.4.0).
+Adds TEST beside the webpage and Windows Installed apps version, with separately
+verified promotion status. Adds minimum-step approved production upgrade paths,
+durable progress, recovery and retained unfinished work across intermediate
+restarts. SQLite remains the default.
+
+Excluded from automatic updates. Production 0.3.0 remains the latest ordinary
+release. Use a separate test installation, or supply the update package manually
+to a 0.3.0 or 0.3.1 test installation. No company data or credentials are included.
+
 ## 0.3.1 — Batch 22 test prerelease
 
 [Download 0.3.1 for review](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.1).

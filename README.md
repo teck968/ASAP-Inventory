@@ -25,15 +25,15 @@ For a first installation or reinstallation, use **ASAPInventory-Windows.zip**.
 
 ## Test release for review
 
-[Download the **0.3.1 Batch 22 test release**](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.1).
+[Download the **0.4.0 Batch 23 test release**](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.4.0).
 It is a prerelease and is **excluded from automatic updates**. Production 0.3.0
 remains the latest ordinary release.
 
 Use **ASAPInventory-Windows.zip** for a separate test installation. To manually
-update an existing test installation, use **ASAPInventory.update.zip** through
+update a 0.3.0 or 0.3.1 test installation, use **ASAPInventory.update.zip** through
 Maintenance → Program updates → Use a package supplied by the maintainer.
-Create a new test inventory to review the new daily-backup and automatic-update
-defaults; existing inventory settings are preserved.
+This release adds visible TEST labels and approved, resumable upgrade paths.
+The earlier [0.3.1 review download](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.1) remains unchanged.
 
 ## Current release
 
