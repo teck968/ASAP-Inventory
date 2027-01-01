@@ -1,5 +1,15 @@
 # ASAP Inventory release notes
 
+## 0.5.0 — TEST prerelease
+
+[Download 0.5.0 for review](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.5.0).
+Adds non-site checkouts with responsible name and optional purpose, actual battery
+hours at Check In, combined physical/deployment date corrections, direct event
+date inputs and a copyable installation-folder path in Maintenance.
+
+Excluded from automatic updates. Production 0.4.0 remains latest. SQLite remains
+the default. No company inventory or credentials are included.
+
 ## 0.4.0 — production
 
 [Download 0.4.0](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.4.0).

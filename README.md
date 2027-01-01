@@ -37,6 +37,12 @@ an existing inventory to PostgreSQL or configure hosting.
 
 ## Test releases
 
+[Download **0.5.0 — TEST**](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.5.0).
+Batch 24 is available for review as a prerelease and is excluded from automatic
+updates. Production 0.4.0 remains the normal update target. Review with a separate
+test installation; extract the complete ZIP and run Install.exe.
+
+
 [0.3.1 remains a test prerelease](https://github.com/teck968/ASAP-Inventory/releases/tag/app-v0.3.1)
 and stays excluded from automatic updates. Version 0.4.0 has completed review
 and is now the production release.
